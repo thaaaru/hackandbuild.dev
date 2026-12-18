@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-X70YJR4WSV"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-X70YJR4WSV');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ethical Hacking & Cybersecurity Core Skills</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #060606; --surface: #0a0a0a; --text: #e2e8f0; --dim: #64748b; --accent: #00ff88; --border: #1e293b; --error: #ff3366; --warn: #fbbf24; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+.term-bar { display: flex; align-items: center; gap: 0.5rem; padding: 1rem 1.5rem; border-bottom: 1px solid var(--border); background: var(--surface); position: sticky; top: 0; z-index: 100; }
+.term-dot { width: 10px; height: 10px; border-radius: 50%; opacity: 0.6; }
+.term-dot.r { background: var(--error); }
+.term-dot.y { background: var(--warn); }
+.term-dot.g { background: var(--accent); }
+.term-bar a { margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--dim); text-decoration: none; transition: color 0.2s; }
+.term-bar a:hover { color: var(--accent); }
+.container { max-width: 1200px; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+.page-title { font-family: 'JetBrains Mono', monospace; font-size: 1.6rem; font-weight: 700; color: var(--accent); margin-bottom: 0.5rem; }
+.page-sub { color: var(--dim); font-size: 0.95rem; margin-bottom: 2.5rem; }
+.tile-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1rem; }
+.tile { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.5rem; transition: border-color 0.3s ease; }
+.tile:hover { border-color: rgba(255,255,255,0.15); }
+.tile h2 { font-family: 'JetBrains Mono', monospace; font-size: 1.1rem; font-weight: 600; color: var(--text); margin-bottom: 0.75rem; }
+.tile h3 { font-family: 'JetBrains Mono', monospace; font-size: 0.95rem; font-weight: 600; color: var(--warn); margin: 1rem 0 0.5rem; }
+.tile p, .tile li { color: var(--dim); font-size: 0.9rem; margin-bottom: 0.5rem; }
+.tile ul, .tile ol { margin: 0.5rem 0 0.5rem 1.2rem; }
+.tile li { margin: 0.25rem 0; }
+.tile code { font-family: 'JetBrains Mono', monospace; background: var(--bg); border: 1px solid var(--border); padding: 0.1rem 0.3rem; border-radius: 4px; font-size: 0.8em; color: var(--accent); }
+.tile pre { background: var(--bg); border: 1px solid var(--border); padding: 0.75rem; border-radius: 8px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; margin: 0.75rem 0; }
+.tile pre code { background: none; border: none; padding: 0; color: var(--text); }
+.tile img { max-width: 100%; height: auto; border-radius: 8px; margin: 0.5rem 0; }
+.tile table { width: 100%; border-collapse: collapse; margin: 0.75rem 0; font-size: 0.85rem; }
+.tile th, .tile td { padding: 0.4rem 0.5rem; text-align: left; border-bottom: 1px solid var(--border); }
+.tile th { font-family: 'JetBrains Mono', monospace; color: var(--accent); font-weight: 600; font-size: 0.8rem; }
+.tile-wide { grid-column: 1 / -1; }
+footer { text-align: center; padding: 3rem 1.5rem 2rem; font-size: 0.75rem; color: var(--dim); border-top: 1px solid var(--border); margin-top: 3rem; font-family: 'JetBrains Mono', monospace; }
+@media (max-width: 600px) { .container { padding: 2rem 1rem; } .tile-grid { grid-template-columns: 1fr; } .page-title { font-size: 1.3rem; } }
+</style>
+</head>
+<body>
+<div class="term-bar">
+  <div class="term-dot r"></div>
+  <div class="term-dot y"></div>
+  <div class="term-dot g"></div>
+  <a href="/">← hackandbuild.dev</a>
+</div>
+<div class="container">
+  <div class="page-title">Ethical Hacking & Cybersecurity</div>
+<div class="page-sub">Core Skills Infographic</div>
+<div class="tile-grid">
+  <div class="tile"><h2>1. Networking Fundamentals</h2><div>
+                        <h3>TCP/IP Model</h3>
+                        <div>
+                            <div><b>Application:</b> HTTP, DNS, SMTP</div>
+                            <div><b>Transport:</b> TCP, UDP, Ports</div>
+                            <div><b>Internet:</b> IP Addressing, Routing</div>
+                            <div><b>Link:</b> MAC, ARP, Physical</div>
+                        </div>
+                    </div>
+                     <div>
+                        <h3>IP Addressing & CIDR</h3>
+                        <ul>
+                            <li>IPv4 Format: <code>192.168.1.1</code></li>
+                            <li>CIDR: <code>/24</code> = <code>255.255.255.0</code></li>
+                            <li>Private Ranges: <code>10.0/8</code>, <code>172.16/12</code>, <code>192.168/16</code></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Common Ports</h3>
+                        <p><code>22</code> SSH, <code>53</code> DNS, <code>80</code> HTTP, <code>443</code> HTTPS, <code>3389</code> RDP</p>
+                    </div>
+                     <div>
+                        <h3>Tools & Commands</h3>
+                        <p><code>nmap -sC -sV &lt;target&gt;</code></p>
+                        <p><code>tcpdump -i eth0 port 80</code></p>
+                        <p><code>ip addr</code> (Linux), <code>ipconfig /all</code> (Win)</p>
+                    </div></div>
+  <div class="tile"><h2>2. Operating Systems</h2><div>
+                        <h3>Linux Core Skills</h3>
+                        <ul>
+                            <li>Navigation: <code>ls</code>, <code>cd</code>, <code>find</code>, <code>cat</code></li>
+                            <li>Permissions: <code>chmod 4755 file</code> (SUID)</li>
+                            <li>Services: <code>systemctl status sshd</code></li>
+                            <li>Networking: <code>ss -tuln</code>, <code>ip route</code></li>
+                             <li>Logs: <code>/var/log/auth.log</code></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Windows Core Skills</h3>
+                        <ul>
+                            <li>PowerShell: <code>Get-Service</code>, <code>Get-Process</code></li>
+                            <li>Event Logs: <code>Get-WinEvent -LogName Security</code></li>
+                            <li>User Mgmt: <code>net user</code>, <code>whoami /priv</code></li>
+                            <li>Services: <code>sc query</code></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Practical Tasks</h3>
+                        <p><b>Linux:</b> Find SUID binary for privesc.</p>
+                        <p><b>Windows:</b> Find cleartext creds in scheduled tasks.</p>
+                    </div></div>
+  <div class="tile"><h2>3. Web Technologies</h2><div>
+                        <h3>HTTP Methods & Status</h3>
+                        <p><b>Methods:</b> GET, POST, PUT, DELETE</p>
+                        <p><b>Codes:</b> 200 (OK), 302 (Redirect), 403 (Forbidden), 404 (Not Found), 500 (Server Error)</p>
+                    </div>
+                    <div>
+                        <h3>Cookies & Sessions</h3>
+                        <ul>
+                            <li><b>Attributes:</b> <code>HttpOnly</code>, <code>Secure</code>, <code>SameSite</code></li>
+                            <li><b>Risks:</b> Session fixation, XSS stealing tokens.</li>
+                        </ul>
+                    </div>
+                     <div>
+                        <h3>Data Flow Threat Points</h3>
+                        <p>User Input ➔ Client ➔ <b>HTTP Request</b> ➔ Server ➔ <b>DB</b> ➔ Response</p>
+                    </div>
+                    <div>
+                        <h3>Tools</h3>
+                        <p>Browser DevTools (Inspect, Network)</p>
+                        <p>Burp Suite (Intercept, Replay, Fuzz)</p>
+                    </div></div>
+  <div class="tile"><h2>4. Programming & Scripting</h2><div>
+                        <h3>Why Scripting Matters</h3>
+                        <p>Automate scans, parse logs, craft custom payloads, and chain tools together.</p>
+                    </div>
+                    <div>
+                        <h3>Python Basics</h3>
+                        <ul>
+                            <li><code>requests</code> for HTTP</li>
+                            <li><code>re</code> (regex) for parsing</li>
+                            <li><code>socket</code> for custom clients</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Bash & PowerShell</h3>
+                        <p><b>Bash:</b> Use <code>awk</code>, <code>sed</code>, <code>grep</code> to process text.</p>
+                        <p><b>PowerShell:</b> Object-based pipeline, <code>Invoke-RestMethod</code>.</p>
+                    </div>
+                     <div>
+                        <h3>Best Practices</h3>
+                        <p>Use rate limits, avoid hardcoding credentials, and always scan politely.</p>
+                    </div></div>
+  <div class="tile"><h2>5. Security Concepts</h2><div>
+                        <h3>Auth & Access Control</h3>
+                        <p><b>Authentication:</b> Who you are.</p>
+                        <p><b>Authorization:</b> What you can do.</p>
+                    </div>
+                    <div>
+                        <h3>Encryption</h3>
+                        <ul>
+                            <li><b>Symmetric vs. Asymmetric</b></li>
+                            <li><b>TLS:</b> Secures data in transit.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>OWASP Top 10 (Concepts)</h3>
+                         <ul>
+                            <li><b>A1:</b> Injection (e.g., SQLi)</li>
+                            <li><b>A2:</b> Broken Authentication</li>
+                            <li><b>A5:</b> Broken Access Control</li>
+                            <li><b>A7:</b> Cross-Site Scripting (XSS)</li>
+                         </ul>
+                    </div></div>
+  <div class="tile"><h2>6. Legal & Ethics</h2><div>
+                        <h3>Core Ethical Rules</h3>
+                        <ul>
+                            <li><b>Get Written Consent:</b> Never test without permission.</li>
+                            <li><b>Define Scope:</b> Know what's in and out of bounds.</li>
+                             <li><b>Respect Privacy:</b> Avoid accessing or exfiltrating real user data.</li>
+                        </ul>
+                    </div>
+                     <div>
+                        <h3>Rules of Engagement</h3>
+                        <p>Document allowed methods, testing hours, and emergency contacts before starting.</p>
+                    </div>
+                    <div>
+                        <h3>Responsible Disclosure</h3>
+                        <p>Report findings privately to the owner, provide clear PoCs, and agree on a timeline for fixing.</p>
+                    </div></div>
+</div>
+</div>
+<footer>Hack and Build © 2025 — MIT License</footer>
+</body>
+</html>

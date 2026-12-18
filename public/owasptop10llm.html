@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OWASP Top 10 for LLM Applications</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #060606; --surface: #0a0a0a; --text: #e2e8f0; --dim: #64748b; --accent: #00ff88; --border: #1e293b; --error: #ff3366; --warn: #fbbf24; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+.term-bar { display: flex; align-items: center; gap: 0.5rem; padding: 1rem 1.5rem; border-bottom: 1px solid var(--border); background: var(--surface); position: sticky; top: 0; z-index: 100; }
+.term-dot { width: 10px; height: 10px; border-radius: 50%; opacity: 0.6; }
+.term-dot.r { background: var(--error); }
+.term-dot.y { background: var(--warn); }
+.term-dot.g { background: var(--accent); }
+.term-bar a { margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--dim); text-decoration: none; transition: color 0.2s; }
+.term-bar a:hover { color: var(--accent); }
+.container { max-width: 1200px; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+.page-title { font-family: 'JetBrains Mono', monospace; font-size: 1.6rem; font-weight: 700; color: var(--accent); margin-bottom: 0.5rem; }
+.page-sub { color: var(--dim); font-size: 0.95rem; margin-bottom: 2.5rem; }
+.tile-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1rem; }
+.tile { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.5rem; transition: border-color 0.3s ease; }
+.tile:hover { border-color: rgba(255,255,255,0.15); }
+.tile h2 { font-family: 'JetBrains Mono', monospace; font-size: 1.1rem; font-weight: 600; color: var(--text); margin-bottom: 0.75rem; }
+.tile h3 { font-family: 'JetBrains Mono', monospace; font-size: 0.95rem; font-weight: 600; color: var(--warn); margin: 1rem 0 0.5rem; }
+.tile p, .tile li { color: var(--dim); font-size: 0.9rem; margin-bottom: 0.5rem; }
+.tile ul, .tile ol { margin: 0.5rem 0 0.5rem 1.2rem; }
+.tile li { margin: 0.25rem 0; }
+.tile code { font-family: 'JetBrains Mono', monospace; background: var(--bg); border: 1px solid var(--border); padding: 0.1rem 0.3rem; border-radius: 4px; font-size: 0.8em; color: var(--accent); }
+.tile pre { background: var(--bg); border: 1px solid var(--border); padding: 0.75rem; border-radius: 8px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; margin: 0.75rem 0; }
+.tile pre code { background: none; border: none; padding: 0; color: var(--text); }
+.tile img { max-width: 100%; height: auto; border-radius: 8px; margin: 0.5rem 0; }
+.tile table { width: 100%; border-collapse: collapse; margin: 0.75rem 0; font-size: 0.85rem; }
+.tile th, .tile td { padding: 0.4rem 0.5rem; text-align: left; border-bottom: 1px solid var(--border); }
+.tile th { font-family: 'JetBrains Mono', monospace; color: var(--accent); font-weight: 600; font-size: 0.8rem; }
+.tile-wide { grid-column: 1 / -1; }
+footer { text-align: center; padding: 3rem 1.5rem 2rem; font-size: 0.75rem; color: var(--dim); border-top: 1px solid var(--border); margin-top: 3rem; font-family: 'JetBrains Mono', monospace; }
+@media (max-width: 600px) { .container { padding: 2rem 1rem; } .tile-grid { grid-template-columns: 1fr; } .page-title { font-size: 1.3rem; } }
+</style>
+</head>
+<body>
+<div class="term-bar">
+  <div class="term-dot r"></div>
+  <div class="term-dot y"></div>
+  <div class="term-dot g"></div>
+  <a href="/">← hackandbuild.dev</a>
+</div>
+<div class="container">
+  <div class="page-title">OWASP Top 10 for LLM Applications</div>
+<div class="page-sub">The 10 Most Critical Security Risks (2023 v1.0)</div>
+<div class="tile-grid">
+  <div class="tile tile-wide"><h2>What is this?</h2><p>
+                The OWASP Top 10 for Large Language Model (LLM) Applications is a project that identifies and ranks the most critical security vulnerabilities found in applications that use LLMs. This list serves as an essential guide for developers, security professionals, and organizations to understand and mitigate the unique risks associated with this rapidly evolving technology.
+            </p>
+        </div>
+
+        <!-- Accordion for Top 10 List -->
+        <div>
+
+            <!-- LLM01: Prompt Injection -->
+            <div>
+                <button aria-expanded="false">
+                    <span>LLM01: Prompt Injection</span>
+                    <!-- Chevron Icon -->
+                    
+                </button>
+                <div>
+                    <div>
+                        <h3>What it is:</h3>
+                        <p>Manipulating an LLM through "crafty inputs" (prompts) to cause unintended actions. This can be done directly by overwriting system prompts or indirectly by hiding instructions in external data sources (like webpages or documents) that the LLM processes.</p>
+                        
+                        <h3>Examples & Attack Scenarios:</h3>
+                        <ul>
+                            <li>An attacker's direct prompt makes a support chatbot reveal customer data.</li>
+                            <li>A user asks an LLM to summarize a webpage that contains a hidden instruction telling the LLM to send data to the attacker.</li>
+                        </ul>
+
+                        <h3>Prevention Methods:</h3>
+                        <ul>
+                            <li>Enforce privilege controls (human-in-the-loop for sensitive actions).</li>
+                            <li>Clearly segregate external content from user prompts.</li>
+                            <li>Establish trust boundaries between the LLM and external sources.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- LLM02: Insecure Output Handling -->
+            <div>
+                <button aria-expanded="false">
+                    <span>LLM02: Insecure Output Handling</span>
+                    
+                </button>
+                <div>
+                    <div>
+                        <h3>What it is:</h3>
+                        <p>This occurs when an LLM's output is accepted without proper scrutiny or sanitization and is passed directly to backend systems or frontend code. This can lead to classic web vulnerabilities.</p>
+                        
+                        <h3>Examples & Attack Scenarios:</h3>
+                        <ul>
+                            <li>LLM output containing JavaScript is rendered in a user's browser, leading to Cross-Site Scripting (XSS).</li>
+                            <li>LLM output with a malicious SQL query is passed to a database.</li>
+                            <li>LLM output is passed directly to a system shell, resulting in Remote Code Execution (RCE).</li>
+                        </ul>
+
+                        <h3>Prevention Methods:</h3>
+                        <ul>
+                            <li>Apply proper input validation on the responses coming from the LLM.</li>
+                            <li>Encode all output from the model before rendering it back to the user.</li>
+                            <li>Treat LLM output as untrusted user input.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LLM03: Training Data Poisoning -->
+            <div>
+                <button aria-expanded="false">
+                    <span>LLM03: Training Data Poisoning</span>
+                    
+                </button>
+                <div>
+                    <div>
+                        <h3>What it is:</h3>
+                        <p>Manipulating the model's training data or fine-tuning process to introduce vulnerabilities, backdoors, or biases. This compromises the model's security, effectiveness, or ethical behavior from the start.</p>
+                        
+                        <h3>Examples & Attack Scenarios:</h3>
+                        <ul>
+                            <li>An attacker creates malicious documents and gets them included in the model's training set.</li>
+                            <li>The model trains on falsified or unverified data, leading it to produce biased or incorrect outputs.</li>
+                        </ul>
+
+                        <h3>Prevention Methods:</h3>
+                        <ul>
+                            <li>Verify the legitimacy and source of all training data.</li>
+                            <li>Use strict vetting and input filters for training data sources.</li>
+                            <li>Craft different models with separate, purpose-specific training data.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LLM04: Model Denial of Service (DoS) -->
+            <div>
+                <button aria-expanded="false">
+                    <span>LLM04: Model Denial of Service</span>
+                    
+                </button>
+                <div>
+                    <div>
+                        <h3>What it is:</h3>
+                        <p>Attackers make the LLM perform resource-heavy operations, leading to service degradation (slowness) and high costs for the application owner. This is magnified because LLM operations are already very resource-intensive.</p>
+                        
+                        <h3>Examples & Attack Scenarios:</h3>
+                        <ul>
+                            <li>Sending queries that are unusually resource-consuming (e.g., asking for complex, long-form text repeatedly).</li>
+                            <li>Overwhelming the LLM with input that exceeds its context window.</li>
+                        </ul>
+
+                        <h3>Prevention Methods:</h3>
+                        <ul>
+                            <li>Implement input validation and cap resource use per request.</li>
+                            <li>Enforce API rate limits for individual users or IP addresses.</li>
+                            <li>Limit the number of queued actions or total actions a user can trigger.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LLM05: Supply Chain Vulnerabilities -->
+            <div>
+                <button aria-expanded="false">
+                    <span>LLM05: Supply Chain Vulnerabilities</span>
+                    
+                </button>
+                <div>
+                    <div>
+                        <h3>What it is:</h3>
+                        <p>The LLM application's lifecycle is compromised by vulnerable components. This includes using third-party datasets, pre-trained models, and plugins that may have their own security flaws.</p>
+                        
+                        <h3>Examples & Attack Scenarios:</h3>
+                        <ul>
+                            <li>Using an outdated or unmaintained third-party package (e.g., a vulnerable Python library).</li>
+                            <li>Fine-tuning with a pre-trained model that was poisoned.</li>
+                            <li>Attackers tricking developers via a compromised package on PyPi.</li>
+                        </ul>
+
+                        <h3>Prevention Methods:</h3>
+                        <ul>
+                            <li>Vet all data sources and use trusted, audited plugins.</li>
+                            <li>Use model and code signing for external models.</li>
+                            <li>Implement monitoring for vulnerabilities and maintain a patching policy.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LLM06: Sensitive Information Disclosure -->
+            <div>
+                <button aria-expanded="false">
+                    <span>LLM06: Sensitive Information Disclosure</span>
+                    
+                </button>
+                <div>
+                    <div>
+                        <h3>What it is:</h3>
+                        <p>The LLM inadvertently reveals confidential data in its responses. This can include trade secrets, personal data, or proprietary algorithms that it learned during training, leading to data leaks and privacy violations.</p>
+                        
+                        <h3>Examples & Attack Scenarios:</h3>
+                        <ul>
+                            <li>The model overfits or "memorizes" sensitive data from its training set and repeats it.</li>
+                            <li>A legitimate user is accidentally exposed to another user's data.</li>
+                            <li>Crafted prompts bypass filters to reveal sensitive data.</li>
+                        </ul>
+
+                        <h3>Prevention Methods:</h3>
+                        <ul>
+                            <li>Use data sanitization and scrubbing techniques on training data.</li>
+                            <li>Implement robust input validation and output filtering.</li>
+                            <li>Apply the rule of least privilege when training models (don't train on data it doesn't need).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LLM07: Insecure Plugin Design -->
+            <div>
+                <button aria-expanded="false">
+                    <span>LLM07: Insecure Plugin Design</span>
+                    
+                </button>
+                <div>
+                    <div>
+                        <h3>What it is:</h3>
+                        <p>LLM plugins (extensions that let the LLM interact with other systems) can have insecure inputs and insufficient access control. This allows attackers to exploit them to perform unintended, harmful actions.</p>
+                        
+                        <h3>Examples & Attack Scenarios:</h3>
+                        <ul>
+                            <li>A plugin accepts free-form text input, allowing an attacker to pass raw SQL or code.</li>
+                            <li>A plugin has authentication but no authorization, allowing any authenticated user to access any function.</li>
+                        </ul>
+
+                        <h3>Prevention Methods:</h3>
+                        <ul>
+                            <li>Enforce strict, parameterized inputs (no free-form text into sensitive functions).</li>
+                            <li>Conduct thorough security testing (SAST, DAST) on plugins.</li>
+                            <li>Require manual user authorization for actions taken by sensitive plugins.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LLM08: Excessive Agency -->
+            <div>
+                <button aria-expanded="false">
+                    <span>LLM08: Excessive Agency</span>
+                    
+                </button>
+                <div>
+                    <div>
+                        <h3>What it is:</h3>
+                        <p>The LLM-based system is granted excessive functionality, permissions, or autonomy, allowing it to perform actions that lead to unintended consequences. It's "too helpful" and can be tricked into misusing its power.</p>
+                        
+                        <h3>Examples & Attack Scenarios:</h3>
+                        <ul>
+                            <li>An LLM agent has access to unnecessary functions from a plugin.</li>
+                            <li>A plugin has unneeded permissions on other systems (e.g., admin rights).</li>
+                            <li>A personal assistant app with excessive permissions is tricked by a malicious email into sending spam.</li>
+                        </ul>
+
+                        <h3>Prevention Methods:</h3>
+                        <ul>
+                            <li>Limit plugins and tools to the minimum necessary functions.</li>
+                            <li>Avoid open-ended functions; use granular, specific functions.</li>
+                            <li>Require human approval for all sensitive actions and track user authorization.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LLM09: Overreliance -->
+            <div>
+                <button aria-expanded="false">
+                    <span>LLM09: Overreliance</span>
+                    
+                </button>
+                <div>
+                    <div>
+                        <h3>What it is:</h3>
+                        <p>Systems or people depending too much on LLMs without proper oversight. This can lead to misinformation, legal issues, and security vulnerabilities due to incorrect, inappropriate, or insecure content generated by the LLM (e.g., "hallucinations").</p>
+                        
+                        <h3>Examples & Attack Scenarios:</h3>
+                        <ul>
+                            <li>An LLM provides incorrect or nonsensical information that a user trusts.</li>
+                            <li>An LLM suggests insecure code, and a developer copies/pastes it directly into production.</li>
+                            <li>A developer unknowingly integrates a malicious package suggested by the LLM.</li>
+                        </ul>
+
+                        <h3>Prevention Methods:</h3>
+                        <ul>
+                            <li>Regularly monitor and review LLM outputs.</li>
+                            <li>Cross-check LLM output with trusted sources (human-in-the-loop).</li>
+                            <li>Clearly communicate the LLM's risks and limitations to users.</li>
+                            <li>Establish secure coding practices for all developers.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LLM10: Model Theft -->
+            <div>
+                <button aria-expanded="false">
+                    <span>LLM10: Model Theft</span>
+                    
+                </button>
+                <div>
+                    <div>
+                        <h3>What it is:</h3>
+                        <p>Unauthorized access, copying, or exfiltration of proprietary LLM models. This is a significant risk due to the high cost of training models, and it can lead to economic loss and compromised competitive advantage.</p>
+                        
+                        <h3>Examples & Attack Scenarios:</h3>
+                        <ul>
+                            <li>An attacker gains unauthorized access to the LLM model repository.</li>
+                            <li>A disgruntled employee leaks model artifacts (weights, data).</li>
+                            <li>An attacker creates a "shadow model" by repeatedly querying the API to extract its logic.</li>
+                        </ul>
+
+                        <h3>Prevention Methods:</h3>
+                        <ul>
+                            <li>Implement strong access controls, authentication, and monitoring.</li>
+                            <li>Implement rate limiting on API calls to prevent rapid querying.</li>
+                            <li>Use watermarking frameworks in the LLM's lifecycle.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div> <!-- End of accordion container -->
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>
+            Content based on the <a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/" target="_blank" rel="noopener noreferrer">OWASP Top 10 for LLM Applications (2023 v1.0)</a>.
+        </p>
+        <p>
+            This page is an unofficial summary for educational purposes.
+        </p>
+    </footer>
+
+    <!-- JavaScript for Accordion Functionality -->
+</div>
+<footer>Hack and Build © 2025 — MIT License</footer></div>
+</div>
+</div>
+<footer>Hack and Build © 2025 — MIT License</footer>
+</body>
+</html>
