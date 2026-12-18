@@ -202,6 +202,65 @@ export const DfirScene: React.FC<SceneProps> = ({ activeStep }) => (
   </svg>
 );
 
+export const SocMaturityScene: React.FC<SceneProps> = ({ activeStep }) => (
+  <svg viewBox="0 0 520 260" fill="none" role="img" aria-label="SOC Maturity Model progression diagram">
+    <TrackGrid />
+    {[
+      { x: 26, y: 170, h: 46, t: 'L1-L2', s: 'Ad-Hoc -> SIEM' },
+      { x: 198, y: 122, h: 94, t: 'L3-L4', s: 'SOAR + MTTD' },
+      { x: 370, y: 74, h: 142, t: 'L5', s: 'Optimizing' },
+    ].map((bar, idx) => {
+      const lit = activeStep === idx;
+      return (
+        <g key={bar.t}>
+          <rect
+            x={bar.x}
+            y={bar.y}
+            width="124"
+            height={bar.h}
+            rx="10"
+            fill="#0d1117"
+            stroke={lit ? (idx === 2 ? '#00ff88' : idx === 1 ? '#fbbf24' : '#ff3366') : '#334155'}
+            strokeWidth={lit ? '2.2' : '1.4'}
+          />
+          <text
+            x={bar.x + 62}
+            y={bar.y + 24}
+            textAnchor="middle"
+            fill="#e2e8f0"
+            fontSize="10.5"
+            fontWeight="700"
+            fontFamily="JetBrains Mono"
+          >
+            {bar.t}
+          </text>
+          <text
+            x={bar.x + 62}
+            y={bar.y + 40}
+            textAnchor="middle"
+            fill="#64748b"
+            fontSize="9"
+          >
+            {bar.s}
+          </text>
+        </g>
+      );
+    })}
+
+    <g className={`b ${activeStep === 0 ? 'on' : ''}`}>
+      <Pill x={24} y={134} w={128} text="RUNBOOKS ACTIVE" variant="rose" delay="0.25s" />
+    </g>
+    <g className={`b ${activeStep === 1 ? 'on' : ''}`}>
+      <path d="M 150 184 L 196 160" stroke="#fbbf24" strokeWidth="2.4" pathLength={1} className="go-draw" />
+      <Pill x={194} y={84} w={132} text="MTTR MEASURED" variant="amber" delay="0.5s" />
+    </g>
+    <g className={`b ${activeStep === 2 ? 'on' : ''}`}>
+      <path d="M 322 150 L 368 122" stroke="#00ff88" strokeWidth="2.4" pathLength={1} className="go-draw" />
+      <Pill x={362} y={36} w={140} text="PURPLE TEAM LOOP" variant="accent" delay="0.5s" />
+    </g>
+  </svg>
+);
+
 export const StuxnetScene: React.FC<SceneProps> = ({ activeStep }) => (
   <svg viewBox="0 0 520 260" fill="none" role="img" aria-label="ICS Stuxnet kill chain diagram">
     <TrackGrid />
@@ -377,6 +436,8 @@ export function renderConceptScene(id: string, activeStep: number): React.ReactN
       return <BotnetsScene activeStep={activeStep} />;
     case 'dfir':
       return <DfirScene activeStep={activeStep} />;
+    case 'soc-maturity':
+      return <SocMaturityScene activeStep={activeStep} />;
     case 'stuxnet':
       return <StuxnetScene activeStep={activeStep} />;
     case 'owasp-llm':

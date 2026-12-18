@@ -109,8 +109,8 @@ export const CONCEPTS: ConceptWorkflow[] = [
     category: 'cyber',
     categoryLabel: 'Incident Response',
     tagline: 'Order-of-volatility evidence capture, timeline correlation, and host containment.',
-    handoffLabel: 'DFIR → STUXNET',
-    handoffNote: 'Forensic timelines uncover lateral movement into OT and industrial controllers.',
+    handoffLabel: 'DFIR → SOC MATURITY',
+    handoffNote: 'Repeated incident learnings feed into formal SOC playbooks and maturity tiers.',
     guideUrl: '/DigitalForensicsandIncidentResponse.html',
     guideLabel: 'Open DFIR Guide',
     steps: [
@@ -125,6 +125,32 @@ export const CONCEPTS: ConceptWorkflow[] = [
       {
         title: 'Host isolation & IOC sweep contain the blast radius',
         detail: 'Compromised endpoints are quarantined while verified indicators block re-entry.',
+      },
+    ],
+  },
+  {
+    id: 'soc-maturity',
+    shortLabel: 'SOC Maturity',
+    title: 'SOC Maturity Model (SFIA)',
+    category: 'cyber',
+    categoryLabel: 'Cybersecurity',
+    tagline: 'Evolving security operations from ad-hoc firefighting to automated, metrics-driven defense.',
+    handoffLabel: 'SOC → STUXNET',
+    handoffNote: 'Mature telemetry detects even stealthy OT/ICS anomalies before physical impact.',
+    guideUrl: '/soc.html',
+    guideLabel: 'Open SOC Maturity Guide',
+    steps: [
+      {
+        title: 'Level 1–2: Ad-hoc alerts become repeatable triage',
+        detail: 'Reactive log checks evolve into centralized SIEM ingestion and documented Tier-1 runbooks.',
+      },
+      {
+        title: 'Level 3–4: Defined SLAs & quantitative MTTD/MTTR',
+        detail: 'Standardized SOAR playbooks, SFIA role alignment, and measured detection coverage govern operations.',
+      },
+      {
+        title: 'Level 5: Continuous threat hunting & purple teaming',
+        detail: 'Automated feedback loops tune detections against live adversary TTPs.',
       },
     ],
   },
